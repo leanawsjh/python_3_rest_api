@@ -1,8 +1,12 @@
-# Building a REST API with Python 3
-Demo code for the course "Building a REST API with Python 3" on [Pluralsight](https://www.pluralsight.com).
+# Globoticket REST API
 
-There's a commit for each module in the course, as well as a tag:
+This is the demo project for the Pluralsight course "Building a REST API with Python 3". It is a Python-based REST API for a ticketing service called "Globoticket", built with FastAPI and SQLAlchemy.
 
+## About The Project
+
+This project serves event information by combining data from a SQLite database with supplementary YAML files. It's designed to demonstrate the fundamentals of building a RESTful API in Python, including database interaction, data validation, and serving web requests.
+
+A commit is available for each module of the course:
 
 - [Module 2: Getting Started](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/project-start)
 - [Module 3: Creating a datamodel](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/datamodel-start)
@@ -12,27 +16,58 @@ There's a commit for each module in the course, as well as a tag:
 - [Module 5: Exercise: Parsing Frontmatter](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/files-parse)
 - [Module 5 (end): Fixed the final unit test](https://github.com/codesensei-courses/python_3_rest_api/releases/tag/course-end)
 
+## Getting Started
 
-# Setup instructions
+To get a local copy up and running, follow these simple steps.
 
-## 1. Install poetry
+### Prerequisites
 
-Follow the instructions at https://python-poetry.org/docs/#installation
+- Python 3.10+
+- [uv](https://github.com/astral-sh/uv)
 
-## 2. Clone this repository
+### Installation
 
-Check out any specific commit you like.
+1. Clone this repository:
+   ```sh
+   git clone https://github.com/codesensei-courses/python_3_rest_api.git
+   cd python_3_rest_api
+   ```
 
-## 3. Install dependencies
+2. Install the dependencies:
+   ```sh
+   uv pip install -e ".[dev]"
+   ```
 
-Inside the project, run `poetry install`.
+## Usage
 
-## 4. Run the project
+1. Run the application:
+   ```sh
+   uv run python runserver.py
+   ```
+   The API will be available at http://localhost:8000.
 
-The command for this is `poetry run python runserver.py`.
+2. Run the tests:
+   ```sh
+   uv run pytest
+   ```
 
-You can now view the project at http://localhost:8000
+## Project Structure
 
-## 5. Test the project
-
-For this you run `poetry run pytest`.
+```
+.
+├── globoticket/         # Core application code
+│   ├── api.py           # API endpoints
+│   ├── crud.py          # Database CRUD operations
+│   ├── database.py      # Database connection and session management
+│   ├── frontmatter.py   # Logic for reading YAML files
+│   ├── models.py        # SQLAlchemy ORM models
+│   └── schemas.py       # Pydantic schemas for data validation
+├── product_info/        # YAML files with event details
+├── static/              # Frontend assets (HTML, CSS, JS)
+├── tests/               # Automated tests
+├── .env                 # Environment variables (e.g., database URL)
+├── database.ddl         # SQL schema for the database
+├── events.db            # SQLite database file
+├── pyproject.toml       # Project dependencies and metadata
+└── runserver.py         # Application entry point
+```
